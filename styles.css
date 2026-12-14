@@ -203,6 +203,9 @@ h1 em, h2 em { color: var(--forest-soft); font-weight: 400; }
 .text-link { display: inline-flex; gap: .8rem; margin-top: auto; padding: .5rem 0; background: none; border: 0; border-bottom: 1px solid var(--forest); cursor: pointer; color: var(--forest); font-size: .8rem; font-weight: 700; }
 .text-link span { transition: transform var(--duration-base) var(--ease-out); }
 .text-link:hover span { transform: translate(4px, -4px); }
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: auto; }
+.project-actions .text-link { margin-top: 0; }
+.project-actions :focus-visible { outline-color: var(--forest); }
 
 .method { position: relative; overflow: hidden; }
 .method-intro { max-width: 850px; }

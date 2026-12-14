@@ -1,0 +1,1 @@
+const E={},D="",N=null;export{E as DEMO_REFERENCE_PDFS,N as DEMO_TRANSLATION,D as DEMO_TRANSLATION_PDF};

@@ -1,0 +1,27 @@
+ONBOARDING RH — DÉMO PORTFOLIO
+
+Aperçu local
+Ouvrez index.html dans un navigateur. La démo fonctionne aussi hors ligne.
+
+Intégration à GitHub Pages
+1. Décompressez l’archive.
+2. Placez le dossier onboarding-demo dans le dossier publié par votre portfolio.
+3. Depuis la page d’accueil du portfolio, ajoutez par exemple ce lien HTML :
+
+   <a href="./onboarding-demo/">Essayer la démo Onboarding RH</a>
+
+Pour un dossier placé sous projets/, utilisez ./projets/onboarding-demo/.
+La navigation interne utilise des liens de la forme #/jeunes.
+
+Parcours à explorer
+• Tableau de bord → filtres et export Excel.
+• Alternants / Stagiaires → fiche de Lina Vermeil → Timeline / Check-list.
+• Recrutements → demande « UX Designer junior ».
+• Budget / Négociations → montants, calculs et ventilation annuelle.
+• Administration → édition des cellules.
+• Templates e-mail → prévisualisation, pièce jointe d’exemple et test simulé.
+
+Les exemples sont fictifs et inclus dans index.html avec le code et les styles.
+Les modifications sont conservées dans le navigateur lorsqu’il autorise le
+stockage local. Le bouton « Réinitialiser la démo » recharge les exemples.
+La planification des e-mails est illustrée et les envois sont simulés localement.
