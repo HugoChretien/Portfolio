@@ -285,7 +285,7 @@
             <ul class="tag-list"><li>Code Apps</li><li>Dataverse</li><li>Power Automate</li><li>Vue 3</li></ul>
             <div class="project-actions">
               <button class="text-link" type="button" data-project="onboarding">Voir l’étude de cas <span>↗</span></button>
-              <a class="button button-primary" href="./onboarding-demo/">DEMO<span class="sr-only"> Onboarding RH</span></a>
+              <a class="button button-primary" href="./onboarding-demo/" data-project-demo>DEMO<span class="sr-only"> Onboarding RH</span></a>
             </div>
           </div>
         </article>
@@ -299,7 +299,7 @@
             <ul class="tag-list"><li>React 19</li><li>Dataverse</li><li>Salesforce</li><li>IA</li></ul>
             <div class="project-actions">
               <button class="text-link" type="button" data-project="atlas">Voir l’étude de cas <span>↗</span></button>
-              <a class="button button-primary" href="./atlas-demo/">DEMO<span class="sr-only"> Atlas</span></a>
+              <a class="button button-primary" href="./atlas-demo/" data-project-demo>DEMO<span class="sr-only"> Atlas</span></a>
             </div>
           </div>
         </article>
@@ -407,10 +407,13 @@
   </footer>
 
   <dialog class="project-dialog" data-dialog>
-    <button class="dialog-close" type="button" aria-label="Fermer" data-dialog-close>×</button>
+    <button class="dialog-close" type="button" aria-label="Fermer" data-dialog-close></button>
     <div class="dialog-media"><img data-dialog-image src="" alt=""></div>
     <div class="dialog-copy">
-      <p class="eyebrow"><span></span> Étude de cas</p>
+      <div class="dialog-heading">
+        <p class="eyebrow"><span></span> Étude de cas</p>
+        <a class="button button-primary dialog-demo" data-dialog-demo hidden>Lancer la démo</a>
+      </div>
       <h2 data-dialog-title></h2>
       <p class="dialog-lead" data-dialog-lead></p>
       <div class="dialog-columns">

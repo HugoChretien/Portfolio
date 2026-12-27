@@ -35,7 +35,7 @@
         target: '[data-scout-target="recruitment"]',
         action: 'highlightRecruitment',
         title: 'Suivre les demandes de recrutement',
-        text: 'Le tableau regroupe le statut, les dates prévues et le suivi des CV. Les filtres aident ? retrouver les demandes qui concernent ton site ou ta direction.'
+        text: 'Le tableau regroupe le statut, les dates prévues et le suivi des CV. Les filtres aident à retrouver les demandes qui concernent ton site ou ta direction.'
       },
       {
         target: '[data-scout-target="timeline"]',

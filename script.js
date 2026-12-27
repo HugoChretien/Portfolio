@@ -136,6 +136,7 @@ document.querySelectorAll('[data-filter]').forEach(button => {
 });
 
 const dialog = document.querySelector('[data-dialog]');
+const dialogDemo = dialog.querySelector('[data-dialog-demo]');
 const closeDialog = () => {
   dialog.close();
   document.body.classList.remove('dialog-open');
@@ -144,6 +145,10 @@ const closeDialog = () => {
 document.querySelectorAll('[data-project]').forEach(button => {
   button.addEventListener('click', () => {
     const project = projects[button.dataset.project];
+    const demoHref = button.closest('.project-card').querySelector('[data-project-demo]')?.getAttribute('href');
+    if (demoHref) dialogDemo.href = demoHref;
+    else dialogDemo.removeAttribute('href');
+    dialogDemo.hidden = !demoHref;
     dialog.querySelector('[data-dialog-title]').textContent = project.title;
     dialog.querySelector('[data-dialog-lead]').textContent = project.lead;
     dialog.querySelector('[data-dialog-challenge]').textContent = project.challenge;
@@ -164,6 +169,7 @@ document.querySelectorAll('[data-project]').forEach(button => {
 
 dialog.querySelector('[data-dialog-close]').addEventListener('click', closeDialog);
 dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
   const bounds = dialog.getBoundingClientRect();
   const outside = event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom;
   if (outside) closeDialog();
