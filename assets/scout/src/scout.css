@@ -1,0 +1,86 @@
+/* Scout's CSS is scoped. Tune these tokens to match the portfolio. */
+.scout-guide {
+  --scout-accent:#145998;
+  --scout-ring:#1884c8;
+  --scout-outline:#145998;
+  --scout-cyan:#50eaff;
+  --scout-ink:#172538;
+  --scout-muted:#526275;
+  --scout-paper:#fff;
+  --scout-border:#dce6ef;
+  --scout-z:35;
+  position:fixed; inset:0; z-index:var(--scout-z);
+  pointer-events:none; font-family:inherit; line-height:1.45;
+  color:var(--scout-ink); font-size:14px; box-sizing:border-box;
+}
+[data-scout-theme="onboarding"] .scout-guide {
+  --scout-accent:#000091;
+  --scout-ring:#3a57cf;
+  --scout-outline:#000091;
+  --scout-border:#e1e1f3;
+}
+.scout-guide *, .scout-guide *::before,.scout-guide *::after {box-sizing:border-box}
+.scout-guide [hidden] {display:none!important}
+.scout-guide__anchor {position:absolute; top:0; left:0; width:100px; height:110px; will-change:transform; transition:transform 500ms cubic-bezier(.22,.85,.25,1)}
+.scout-guide__launcher {display:block; position:relative; width:100%; height:100%; padding:0; background:transparent; color:inherit; border:0; cursor:pointer; pointer-events:auto; border-radius:28px; appearance:none}
+.scout-guide__launcher:focus-visible {outline:3px solid var(--scout-outline); outline-offset:3px}
+.scout-guide__figure {display:block; position:absolute; top:0; left:0; width:138px; height:152px; pointer-events:none; transform:scale(.72); transform-origin:top left; transition:transform .22s}
+.scout-guide__launcher:hover .scout-guide__figure {transform:scale(.76)}
+.scout-guide__float {position:absolute; inset:0; animation:scout-float 3.2s ease-in-out infinite; transform-origin:50% 62%}
+.scout-guide__shadow {position:absolute; bottom:7px; left:31%; width:38%; height:8px; border-radius:50%; background:#1b334d; filter:blur(4px); opacity:.15}
+.scout-guide__part {position:absolute; display:block; background-repeat:no-repeat; pointer-events:none}
+.scout-guide__head-group {position:absolute; transform-origin:50% 91%; transition:transform .35s ease}
+.scout-guide__head {left:0;top:0}
+.scout-guide__body {z-index:2}
+.scout-guide__head-group {z-index:3}
+.scout-guide__arm {transform-origin:50% 16%; transition:transform .4s cubic-bezier(.18,.75,.30,1.3)}
+.scout-guide__eyes {position:absolute; display:flex; align-items:center; justify-content:space-between; z-index:4; pointer-events:none; transform:translate(var(--scout-look-x,0px),var(--scout-look-y,0px))}
+.scout-guide__eye {display:block; width:29%; height:100%; background:#68efff; border-radius:999px; box-shadow:0 0 7px #20c9ffbf, 0 0 2px #c5f9ff; animation:scout-blink 6.3s infinite; transition:height .25s,border-radius .25s,transform .25s}
+.scout-guide[data-state="greeting"] .scout-guide__arm--right {animation:scout-wave .75s ease-in-out 2}
+.scout-guide[data-state="greeting"] .scout-guide__eye,
+.scout-guide[data-state="success"] .scout-guide__eye {height:58%;border-radius:100% 100% 40% 40%;animation:none}
+.scout-guide[data-state="thinking"] .scout-guide__head-group {transform:rotate(-7deg)}
+.scout-guide[data-state="thinking"] .scout-guide__eye {height:36%;animation:none}
+.scout-guide[data-state="moving"] .scout-guide__float {animation:none;transform:rotate(-9deg)}
+.scout-guide[data-state="moving"][data-direction="right"] .scout-guide__float {transform:rotate(9deg)}
+.scout-guide[data-state="explaining"][data-direction="left"] .scout-guide__arm--left {transform:rotate(72deg)}
+.scout-guide[data-state="explaining"][data-direction="right"] .scout-guide__arm--right {transform:rotate(-72deg)}
+.scout-guide[data-state="explaining"][data-direction="left"] .scout-guide__head-group {transform:rotate(-5deg)}
+.scout-guide[data-state="explaining"][data-direction="right"] .scout-guide__head-group {transform:rotate(5deg)}
+.scout-guide__highlight {position:absolute; border:2px solid var(--scout-ring); box-shadow:0 0 0 4px #147bc426; border-radius:10px; transition:opacity .15s; pointer-events:none}
+.scout-guide__panel {position:absolute; pointer-events:auto; width:min(340px,calc(100vw - 28px)); max-height:calc(100dvh - 28px); overflow:auto; overscroll-behavior:contain; background:var(--scout-paper); color:var(--scout-ink); border:1px solid var(--scout-border); border-radius:17px; box-shadow:0 14px 36px #17253824; padding:15px 16px 16px; text-align:left}
+.scout-guide__panel-top {display:flex; align-items:center; justify-content:space-between; gap:8px}
+.scout-guide__name {font-size:13px;font-weight:700;color:var(--scout-accent)}
+.scout-guide__close {display:grid;place-items:center; width:38px;height:38px;border:0;border-radius:8px;background:transparent;color:var(--scout-muted);font:inherit;font-size:23px;line-height:1;cursor:pointer}
+.scout-guide__close:hover {background:#e8f1f8}
+.scout-guide__progress {margin:5px 0 2px;color:var(--scout-muted);font-size:12px;font-variant-numeric:tabular-nums}
+.scout-guide__title {font:inherit;font-size:18px;font-weight:720;line-height:1.23;margin:7px 0;color:inherit;letter-spacing:-.02em}
+.scout-guide__description {font:inherit;font-size:14px;line-height:1.5;margin:0;color:var(--scout-muted)}
+.scout-guide__actions {display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.scout-guide__actions button {padding:8px 11px;border:1px solid transparent;border-radius:8px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;min-height:40px}
+.scout-guide__primary {background:var(--scout-accent);color:#fff}
+.scout-guide__secondary {background:transparent;color:var(--scout-ink);border-color:var(--scout-border)!important}
+.scout-guide__actions button:disabled {opacity:.55;cursor:default}
+.scout-guide button:focus-visible {outline:2px solid var(--scout-outline);outline-offset:3px}
+@keyframes scout-float {0%,100% {transform:translateY(0)} 50% {transform:translateY(-5px)}}
+@keyframes scout-blink {0%,42%,46%,76%,80%,100%{transform:scaleY(1)} 44%,78%{transform:scaleY(.10)}}
+@keyframes scout-wave {0%,100%{transform:rotate(0)} 35%,75%{transform:rotate(-70deg)} 55%{transform:rotate(-48deg)}}
+@media (max-width:639px) {
+  .scout-guide__anchor {width:80px;height:88px}
+  .scout-guide__figure, .scout-guide__launcher:hover .scout-guide__figure {transform:scale(.58)}
+  .scout-guide__panel {max-height:calc(100dvh - 126px)}
+  .scout-guide__actions button, .scout-guide__close {min-height:44px}
+  .scout-guide__close {width:44px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .scout-guide *,.scout-guide *::before,.scout-guide *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Production character rig. Transparent PNGs extracted from the original atlas. */
+.scout-guide__part {background-size:contain;background-position:center}
+.scout-guide__head-group {left:11px;top:3px;width:116px;height:90px}
+.scout-guide__head {width:100%;height:100%;background-image:url('../assets/head.png')}
+.scout-guide__body {left:39px;top:83px;width:60px;height:52px;background-image:url('../assets/body.png')}
+.scout-guide__arm--left {left:17px;top:87px;width:25px;height:43px;background-image:url('../assets/arm-left.png')}
+.scout-guide__arm--right {left:96px;top:87px;width:25px;height:43px;background-image:url('../assets/arm-right.png')}
+.scout-guide__eyes {left:40px;top:45px;width:37px;height:14px}
